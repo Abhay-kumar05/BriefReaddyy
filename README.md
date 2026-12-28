@@ -3,6 +3,8 @@
 Team Neutron · CodeWarriors India 2026 · Round 3
 
 [Live project](https://briefreaddyy.netlify.app/) 
+[Project Report (PDF)]([BriefReady-Team-Neutron.pdf])
+)
 
 BriefReady helps freelancers turn a short English or Roman-script Hinglish client message into an editable website brief. It keeps quotes alongside findings so you can check the wording before you commit to a scope or deadline. Open the demo directly without creating an account.
 
