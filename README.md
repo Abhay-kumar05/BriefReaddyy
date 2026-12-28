@@ -56,10 +56,10 @@ Crop to the client's messages. Use a clear PNG, JPEG or WebP up to 12 MB. A curr
 
 | Team Neutron | Area |
 | --- | --- |
-| Frontend and NLP | Interface and rule-based language processing |
-| Backend | Application logic running in the browser |
-| Backend and documentation | Application logic and project documentation |
-| Frontend | User interface and interactions |
+| ABHAY KUMAR - Frontend and NLP | Interface and rule-based language processing |
+| RISHU KUMAR - Backend | Application logic running in the browser |
+| ANAND RAJ KUMAR - Backend and documentation | Application logic and project documentation |
+| SHIVAM KUMAR -  Frontend | User interface and interactions |
 
 ## Credits and disclosure
 
