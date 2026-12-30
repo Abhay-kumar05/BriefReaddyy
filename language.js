@@ -49,7 +49,8 @@ const labels={
  'Shorten the request to 4,000 characters or less.':'Request 4,000 characters tak rakho.',
  'Enter a project request of up to 4,000 characters.':'Project request likho. Limit 4,000 characters hai.',
  'How to use BriefReady':'BriefReady kaise use karein','Close dialog':'Band karo','Text to copy':'Copy karne ka text',
- 'Brief sections':'Brief ke hisse'
+ 'Brief sections':'Brief ke hisse',
+ 'Dark mode':'Dark mode','Switch to dark mode':'Dark mode chalu karo','Switch to light mode':'Light mode chalu karo'
 }
 const prompts={
  'Which reference or design details should guide the visual style?':'Design ke liye koi example ya reference website share kar sakte hain?',

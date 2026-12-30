@@ -1,6 +1,6 @@
 // Cache only our own static application files. Never intercept outgoing shares or user data.
 const cachePrefix = 'briefready-static-' + self.registration.scope
-const cacheName = cachePrefix + '-r3-6'
+const cacheName = cachePrefix + '-r3-7'
 const paths = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const paths = [
   'style.css',
   'panels.css',
   'workspace.css',
+  'dark.css',
   'effects.css',
   'icons.js',
   'engine.js',

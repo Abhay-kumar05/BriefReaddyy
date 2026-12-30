@@ -255,15 +255,20 @@ let message = '',
   groups = {},
   dirty = false
 const meta = {
-  confirmed: ['Confirmed requirements', 'circle-check', '#09825d'],
-  unclear: ['Unclear wording', 'circle-alert', '#ae6105'],
-  missing: ['Missing decisions', 'circle-dashed', '#cb435a'],
-  excluded: ['Out of scope', 'ban', '#65748b'],
-  tasks: ['Deliverables checklist', 'list-checks', '#1858ee'],
-  questions: ['Client questions', 'messages-square', '#7540cd']
+  confirmed: ['Confirmed requirements', 'circle-check', 'var(--tone-confirmed)'],
+  unclear: ['Unclear wording', 'circle-alert', 'var(--tone-unclear)'],
+  missing: ['Missing decisions', 'circle-dashed', 'var(--tone-missing)'],
+  excluded: ['Out of scope', 'ban', 'var(--tone-excluded)'],
+  tasks: ['Deliverables checklist', 'list-checks', 'var(--tone-tasks)'],
+  questions: ['Client questions', 'messages-square', 'var(--tone-questions)']
 }
 
-const washes = { confirmed: '#d7f3e6', unclear: '#ffedc1', excluded: '#e2e6ed', missing: '#fee6ec' }
+const washes = {
+  confirmed: 'var(--wash-confirmed)',
+  unclear: 'var(--wash-unclear)',
+  excluded: 'var(--wash-excluded)',
+  missing: 'var(--wash-missing)'
+}
 const findingKeys = ['confirmed', 'unclear', 'missing', 'excluded']
 function displayTitle() {
   return title === fallback ? tr(fallback) : title
@@ -964,11 +969,43 @@ function setLanguage(useHindi, remember = true) {
   $('toast').hidden = true
   drawSamples()
   setTitle(title)
+  updateThemeButton()
   const previous = pristine
   count()
   showReview(sourceMode)
   pristine = previous
 }
+const themeKey = 'briefready.theme'
+const themeQuery = matchMedia('(prefers-color-scheme: dark)')
+function isDark() {
+  return document.documentElement.dataset.theme === 'dark'
+}
+function updateThemeButton() {
+  const btn = $('theme')
+  if (!btn) return
+  const dark = isDark()
+  btn.replaceChildren(icon(dark ? 'sun' : 'moon'))
+  btn.setAttribute('aria-pressed', dark)
+  const label = tr(dark ? 'Switch to light mode' : 'Switch to dark mode')
+  btn.setAttribute('aria-label', label)
+  btn.title = label
+}
+function setTheme(dark, save = true) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  if (save)
+    try {
+      localStorage.setItem(themeKey, dark ? 'dark' : 'light')
+    } catch {}
+  updateThemeButton()
+}
+$('theme').onclick = () => setTheme(!isDark())
+themeQuery.addEventListener?.('change', (e) => {
+  try {
+    if (!localStorage.getItem(themeKey)) setTheme(e.matches, false)
+  } catch {
+    setTheme(e.matches, false)
+  }
+})
 $('en').onclick = () => setLanguage(false)
 $('hi').onclick = () => setLanguage(true)
 let preference = false
