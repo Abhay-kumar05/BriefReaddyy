@@ -5,13 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Turn a client request into an editable project brief, deliverables and follow-up questions.">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
 <title>BriefReady — Project workspace</title>
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem('briefready.theme');
+    var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
 <link rel="stylesheet" href="effects.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="panels.css">
 <link rel="stylesheet" href="workspace.css">
+<link rel="stylesheet" href="dark.css">
 <script defer src="engine.js"></script>
 <script defer src="icons.js"></script>
 <script defer src="language.js"></script>
@@ -26,7 +37,7 @@
 <div class="brand"><img src="mark.svg" alt=""><div id="wordmark"><span class="tech-text" role="img" aria-label="BriefReady"><span style="--i:0">B</span><span style="--i:1">r</span><span style="--i:2">i</span><span style="--i:3">e</span><span style="--i:4">f</span><span style="--i:5">R</span><span style="--i:6">e</span><span style="--i:7">a</span><span style="--i:8">d</span><span style="--i:9">y</span></span></div></div>
 <nav><button id="history" aria-haspopup="dialog"><i data-i="history"></i>History<span class="badge" id="savedCount">0</span></button></nav>
 <div class="language" role="group" aria-label="Language"><button id="en" lang="en" aria-pressed="true">English</button><button id="hi" lang="hi-Latn" aria-pressed="false">Hinglish</button></div>
-<div class="tools"><button id="help" aria-label="Help"><i data-i="circle-question-mark"></i><span>Help</span></button><button class="outline" id="reset"><i data-i="plus"></i>New brief</button></div>
+<div class="tools"><button id="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><i data-i="moon"></i></button><button id="help" aria-label="Help"><i data-i="circle-question-mark"></i><span>Help</span></button><button class="outline" id="reset"><i data-i="plus"></i>New brief</button></div>
 </div></header>
 <main>
 <div class="row heading">
